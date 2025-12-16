@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Text;
+using System.Xml.Linq;
 
 namespace CodeAlong3
 {
@@ -17,14 +19,19 @@ namespace CodeAlong3
             Age = age;
         }
 
-        public void ShowAllAnimals(List<Animals> animal)
+        public void WriteInfo()
         {
-            foreach (Animals animals in animal)
-            {
-                Console.WriteLine("---------------------");
-                Console.WriteLine($"\nNavn: {Name}\nArt: {Species}\nAlder: {Age}");
-            }
+            Console.WriteLine($"Navn: {Name}\nArt: {Species}\nAlder: {Age}");
         }
 
+        public bool FindSpecies(string answer)
+        {
+            if (Species.Equals(answer, StringComparison.CurrentCultureIgnoreCase))
+            {
+                return true;
+            }
+            return false;
+
+        }
     }
 }

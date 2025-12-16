@@ -2,17 +2,28 @@
 using System.Collections.Generic;
 using System.Reflection.Metadata.Ecma335;
 using System.Text;
-
+using System.Xml.Linq;
 namespace CodeAlong3
 {
     internal class Run
     {
-        public List<Animals> animal = new List<Animals>();
+        public AnimalList list = new AnimalList();
         public void Start()
         {
-            Console.WriteLine("1. Legge til nytt dyr:");
+           
+            Meny();
+            MenyAnswer();
+        }
+
+        public void Meny()
+        {
+            Console.WriteLine("1. Legge til nytt dyr");
             Console.WriteLine("2. Se alle dyr");
             Console.WriteLine("3. Søke etter art");
+        }
+
+        public void MenyAnswer()
+        {
             string answer = Console.ReadLine();
             Console.Clear();
             switch (answer)
@@ -21,36 +32,71 @@ namespace CodeAlong3
                     AddAnimals();
                     break;
                 case "2":
-                    Animals.ShowAllAnimals(animal);
+                    ShowAllAnimals();
                     break;
                 case "3":
-
+                    SearchForSpecies();
                     break;
                 default:
-                    Console.WriteLine("Vensligst skriv 1, 2 eller 3");
+                    Console.WriteLine("Vennligst skriv 1, 2 eller 3");
                     Start();
                     break;
             }
-            
-            
-
             Start();
 
         }
 
         public void AddAnimals()
         {
-            Console.WriteLine("Venligst skriv inn navn");
+            Console.WriteLine("Navn:");
             string name = Console.ReadLine();
-            Console.WriteLine("Venligst skriv inn art");
+            Console.WriteLine("Art:");
             string species = Console.ReadLine();
-            Console.WriteLine("Venligst skriv inn alder");
-            int age = Convert.ToInt32(Console.ReadLine());
-            animal.Add(new Animals(name, species, age));
+            Age:
+            Console.WriteLine("Alder:");
+            if (!int.TryParse(Console.ReadLine(), out int age))
+            {
+                Console.WriteLine("Vennligst skriv inn et nummer");
+                goto Age;
+            }
+            list.animalList.Add(new Animals(name, species, age));
             Console.Clear();
             Console.WriteLine($"Du har lagt inn:\nNavn: {name}\nArt: {species}\nAlder: {age}");
+            Thread.Sleep(3000);
+            Console.Clear();
         }
 
-        
+        public void ShowAllAnimals()
+        {
+            foreach (Animals animals in list.animalList)
+            {
+                Console.WriteLine("---------------------");
+                animals.WriteInfo();
+
+
+            }
+            Console.WriteLine("---------------------");
+        }
+
+        public void SearchForSpecies()
+        {
+            string answer = Console.ReadLine();
+            bool match = false;
+            foreach (Animals animals in list.animalList)
+            {
+            
+                if (animals.FindSpecies(answer))
+                {   Console.WriteLine("---------------------");
+                    animals.WriteInfo();
+                    match = true;
+                }
+            }
+
+            if (match == false)
+            {
+                Console.WriteLine($"{answer} er ikke en art i vår database");
+            }
+            Console.WriteLine("---------------------");
+        }
     }
 }
